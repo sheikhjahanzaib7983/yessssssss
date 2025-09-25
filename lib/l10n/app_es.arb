@@ -1,0 +1,20 @@
+{
+  "@@locale": "es",
+  "appTitle": "Generador de Números de Teléfono",
+  "generateNumbers": "Generar Números",
+  "avoidDuplicates": "Evitar Duplicados",
+  "country": "País",
+  "numberOfPhonesToGenerate": "Número de teléfonos a generar",
+  "results": "Resultados",
+  "noNumbersGenerated": "Aún no se han generado números.",
+  "clearResults": "Limpiar Resultados",
+  "export": "Exportar",
+  "exportAs": "Exportar como",
+  "statistics": "Estadísticas",
+  "totalGenerated": "Total Generado",
+  "validNumbers": "Números Válidos",
+  "successRate": "Tasa de Éxito",
+  "uniqueCountries": "Países Únicos",
+  "copiedToClipboard": "Copiado al portapapeles",
+  "disclaimer": "Tenga en cuenta: Los números de teléfono generados no son adecuados para la verificación de OTP. Esta aplicación no está afiliada a WhatsApp y respeta la privacidad de los usuarios. Por favor, úselo de manera responsable."
+}

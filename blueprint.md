@@ -1,86 +1,51 @@
-# Country Phone Number Generator - Full Application Specification
+# Project Blueprint
 
-## 1. Product Overview & Value Proposition
+## Overview
 
-This product helps teams generate phone numbers that look realistic and are structurally valid using international formatting rules (E.164, national formats), but are synthetic and not tied to real subscribers. The app accelerates testing, demo data preparation, and bulk dataset creation while minimizing the risk of contacting real people.
+This document outlines the plan for diagnosing and fixing Application Not Responding (ANR) errors in the Flutter application.
 
-**Value:**
+## Current Task: Diagnose and Fix ANRs
 
-*   Save time creating test datasets
-*   Exportable in CSV/JSON for immediate use in apps and tests
-*   Fine-grained control: country, region, mobile/landline, operator patterns, formatting styles
-*   API-first design for automation
-*   Responsible use defaults to non-assigned ranges and opt-in validation
+### Plan
 
-## 2. Key Features
+1.  **Identify Blocking Operations:**
+    *   Search for synchronous or heavy computations in `initState()`, `build()`, or constructors.
+    *   Move heavy computations to background isolates using `compute()`.
 
-*   Single number generator with preview in multiple formats (E.164, international, national)
-*   Bulk generation with configurable quantity (1–10M with rate limiting)
-*   Filters: country, region/state, operator, number type (mobile/landline/VOIP/shortcode), formatting style, include separators, extensions
-*   Output formats: CSV, JSON, SQL insert script
-*   API tokens for programmatic generation (rate-limited)
-*   Save & reuse presets
-*   History and favorites
-*   Download sample dataset templates
-*   Localized UI and translations
-*   Built-in safeguards: default to test ranges where possible, disclaimers, and opt-out for potentially real ranges
-*   Admin dashboard: usage metrics, billing, abuse detection
+2.  **Ensure Asynchronous I/O and Network Calls:**
+    *   Verify that all I/O and network operations are asynchronous using `async`/`await`.
+    *   Ensure that these operations are not called directly in `build` methods.
 
-## 3. Target Users & Personas
+3.  **Use Isolates for CPU-Intensive Tasks:**
+    *   For any CPU-intensive tasks, use `compute()` or `Isolate.spawn()` to offload the work from the main UI thread.
 
-*   **QA Engineer (Aisha):** Needs 50k numbers with a mobile-only profile for load testing. Wants CSV with +{country}{national} and national formats.
-*   **Developer (Tom):** Wants an API to generate numbers on-the-fly for automated tests.
-*   **Marketer (Priya):** Needs fake data for demo customers in 10 countries.
-*   **Teacher (Sheikh):** Wants examples of international number formatting for a class.
+4.  **Defer Heavy Initialization Logic:**
+    *   Minimize the work done in the app's startup/splash screen.
+    *   Use `WidgetsBinding.instance.addPostFrameCallback` to postpone heavy initialization until after the first frame has been rendered.
 
-## 4. High-level Architecture & Tech Stack
+5.  **Implement Loading Indicators:**
+    *   While waiting for long-running tasks, display loading indicators (e.g., `CircularProgressIndicator`) to provide feedback to the user.
 
-*   **Frontend:** Flutter for mobile and web.
-*   **Backend:** Node.js/TypeScript (Express or Fastify) or Python (FastAPI).
-*   **Database:** PostgreSQL for metadata & users.
-*   **Caching:** Redis for rate-limiting and caching.
-*   **Task Queue:** Worker queue (BullMQ or Celery) for heavy bulk generation.
-*   **Storage:** S3-compatible for export files.
-*   **Authentication & Billing:** Firebase Auth & Stripe for billing.
-*   **Deployment:** Docker, Kubernetes, CI/CD (GitHub Actions)
-*   **Testing:** Unit/integration tests, contract tests for API.
+6.  **Check for Deadlocks and Thread Waiting:**
+    *   Avoid using `.wait()` or blocking `.then()` calls on `Future`s in the main thread.
+    *   Review the code for any locks or synchronized shared resources that could block the main thread.
 
-## 5. Plan
+7.  **Optimize Widget Rebuilds:**
+    *   Use `const` for widgets where possible to prevent unnecessary rebuilds.
+    *   Use `ValueListenableBuilder` or `StreamBuilder` to rebuild only the necessary parts of the UI.
 
-This is the plan to build the application:
+8.  **Performance Profiling:**
+    *   Use Flutter DevTools to profile the application's performance and identify bottlenecks.
+    *   Monitor for frame drops and slow frames.
 
-1.  **Phase 1: Core Functionality (Mobile & Web)**
-    *   Set up the basic Flutter application structure for both mobile and web.
-    *   Implement the main "Quick Generate" screen with the following components:
-        *   Country selector with flags and calling codes.
-        *   Number type toggle (Mobile/Landline/VoIP/All).
-        *   Quantity input.
-        *   Format toggle (E.164/International/National).
-        *   "Safe Mode" toggle.
-        *   "Generate" button.
-    *   Display the generated numbers in a list with a "copy" button.
-2.  **Phase 2: Backend & API**
-    *   Set up the backend server using Node.js/TypeScript or Python.
-    *   Implement the core number generation logic based on `libphonenumber` or a similar library.
-    *   Create the initial API endpoints:
-        *   `POST /api/v1/generate`
-        *   `GET /api/v1/countries`
-3.  **Phase 3: Bulk Generation & History**
-    *   Implement the "Bulk" generation screen.
-    *   Set up a task queue to handle large generation requests asynchronously.
-    *   Create the "History" screen to display past generations.
-4.  **Phase 4: User Accounts & Authentication**
-    *   Integrate Firebase Authentication for user sign-up and login.
-    *   Implement the "Account" screen.
-5.  **Phase 5: Presets & API Keys**
-    *   Implement the ability to save and reuse generation presets.
-    *   Add the "API Keys" section for developers.
-6.  **Phase 6: Billing & Monetization**
-    *   Integrate Stripe for handling subscriptions and payments.
-    *   Implement the "Billing" screen.
-7.  **Phase 7: Admin & Analytics**
-    *   Build an admin dashboard to monitor usage and manage the application.
-    *   Integrate analytics to track key metrics.
-8.  **Phase 8: Legal & Launch**
-    *   Finalize and add all legal pages.
-    *   Prepare for launch.
+### Steps
+
+1.  **Examine `main.dart`:** No issues found. The app uses `FutureBuilder` for proper asynchronous initialization.
+2.  **Examine `phone_number_generator.dart`:**
+    *   **Issue:** The `generateBulkPhoneNumbers` function contains a synchronous `while` loop that can block the main UI thread, especially when generating a large number of unique phone numbers. This is a likely cause of ANRs.
+    *   **Solution:** Move the synchronous `while` loop to a background isolate using the `compute` function. This will offload the heavy computation from the main thread, preventing the UI from freezing.
+3.  **Update `blueprint.md`:** The blueprint has been updated with these findings.
+4.  **Implement Changes:**
+    *   Modify `phone_number_generator.dart` to use `compute`.
+    *   Update any UI code that calls `generateBulkPhoneNumbers` to handle the asynchronous nature of the new implementation and show a loading indicator.
+5.  **Summarize Changes:** After implementation, a summary of the changes will be provided.

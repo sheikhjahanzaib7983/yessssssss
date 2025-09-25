@@ -1,0 +1,20 @@
+{
+  "@@locale": "en",
+  "appTitle": "Phone Number Generator",
+  "generateNumbers": "Generate Numbers",
+  "avoidDuplicates": "Avoid Duplicates",
+  "country": "Country",
+  "numberOfPhonesToGenerate": "Number of phones to generate",
+  "results": "Results",
+  "noNumbersGenerated": "No numbers generated yet.",
+  "clearResults": "Clear Results",
+  "export": "Export",
+  "exportAs": "Export As",
+  "statistics": "Statistics",
+  "totalGenerated": "Total Generated",
+  "validNumbers": "Valid Numbers",
+  "successRate": "Success Rate",
+  "uniqueCountries": "Unique Countries",
+  "copiedToClipboard": "Copied to clipboard",
+  "disclaimer": "Please Note: Generated phone numbers are not suitable for OTP verification. This app is not affiliated with WhatsApp and respects users' privacy. Please use responsibly."
+}
