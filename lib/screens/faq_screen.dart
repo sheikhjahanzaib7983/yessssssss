@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myapp/theme.dart';
@@ -42,7 +41,8 @@ class FaqScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.all(16.0),
                 child: Text(
-                    'On the main screen, select a country, specify the quantity, and tap the \'Generate Numbers\' button.'),
+                  'On the main screen, select a country, specify the quantity, and tap the \'Generate Numbers\' button.',
+                ),
               ),
             ],
           ),
@@ -52,7 +52,8 @@ class FaqScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.all(16.0),
                 child: Text(
-                    'Safe Mode ensures that the generated numbers are not associated with real individuals, protecting privacy and complying with legal standards.'),
+                  'Safe Mode ensures that the generated numbers are not associated with real individuals, protecting privacy and complying with legal standards.',
+                ),
               ),
             ],
           ),
@@ -62,7 +63,8 @@ class FaqScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.all(16.0),
                 child: Text(
-                    'After generating numbers, an \'Export\' button will appear. You can export the list as a CSV or PDF file.'),
+                  'After generating numbers, an \'Export\' button will appear. You can export the list as a CSV or PDF file.',
+                ),
               ),
             ],
           ),

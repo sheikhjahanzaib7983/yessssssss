@@ -34,12 +34,7 @@ class GradientButton extends StatelessWidget {
             ),
           ],
         ),
-        child: Center(
-          child: Text(
-            text,
-            style: appTextTheme.labelLarge,
-          ),
-        ),
+        child: Center(child: Text(text, style: appTextTheme.labelLarge)),
       ),
     );
   }

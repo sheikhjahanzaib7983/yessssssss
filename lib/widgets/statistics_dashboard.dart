@@ -69,7 +69,9 @@ class StatisticsDashboard extends StatelessWidget {
           ),
         ],
         border: Border.all(
-          color: isDarkMode ? textSecondary.withAlpha(51) : Colors.grey.shade200,
+          color: isDarkMode
+              ? textSecondary.withAlpha(51)
+              : Colors.grey.shade200,
           width: 1,
         ),
       ),
@@ -88,7 +90,8 @@ class StatisticsDashboard extends StatelessWidget {
                 value,
                 style: appTextTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: Colors.white, // Color must be white for ShaderMask to work
+                  color: Colors
+                      .white, // Color must be white for ShaderMask to work
                 ),
               ),
             ),

@@ -66,10 +66,9 @@ Map<String, dynamic> _generateBulkNumbers(Map<String, dynamic> params) {
     attempts++;
   }
 
-  final validCount = numbers.where((num) => validatePhoneNumber(num, country)).length;
+  final validCount = numbers
+      .where((number) => validatePhoneNumber(number, country))
+      .length;
 
-  return {
-    'numbers': numbers,
-    'validCount': validCount,
-  };
+  return {'numbers': numbers, 'validCount': validCount};
 }

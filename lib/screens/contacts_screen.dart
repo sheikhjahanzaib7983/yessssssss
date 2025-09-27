@@ -42,9 +42,9 @@ class _ContactsScreenState extends State<ContactsScreen> {
     final file = File(path);
     await file.writeAsString(vcf);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Contacts exported to $path')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('Contacts exported to $path')));
   }
 
   Future<void> _mergeVcfFiles() async {
@@ -76,9 +76,9 @@ class _ContactsScreenState extends State<ContactsScreen> {
       final file = File(path);
       await file.writeAsString(mergedVcf);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Merged contacts saved to $path')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Merged contacts saved to $path')));
     }
   }
 
@@ -88,9 +88,9 @@ class _ContactsScreenState extends State<ContactsScreen> {
       await contact.delete();
     }
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('All contacts deleted')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('All contacts deleted')));
   }
 
   Future<void> _convertVcfToCsv() async {
@@ -110,7 +110,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
       }
 
       List<List<dynamic>> csvData = [
-        ['Name', 'Phone', 'Email']
+        ['Name', 'Phone', 'Email'],
       ];
 
       for (final contact in contacts) {
@@ -130,18 +130,16 @@ class _ContactsScreenState extends State<ContactsScreen> {
       final file = File(path);
       await file.writeAsString(csv);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Contacts converted to $path')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Contacts converted to $path')));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Contacts Management'),
-      ),
+      appBar: AppBar(title: const Text('Contacts Management')),
       body: _body(),
     );
   }
@@ -166,9 +164,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
           const SizedBox(height: 16),
           ElevatedButton(
             onPressed: _deleteAllContacts,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-            ),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             child: const Text('Delete All Contacts'),
           ),
           const SizedBox(height: 16),

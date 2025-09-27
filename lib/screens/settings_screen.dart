@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
@@ -31,23 +30,24 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                _buildGeneralSettings(context),
-                _buildGenerationPreferences(context),
-                _buildNotifications(context),
-                _buildAccountSecurity(context),
-                _buildSupportLegal(context),
-              ],
-            ),
+            delegate: SliverChildListDelegate([
+              _buildGeneralSettings(context),
+              _buildGenerationPreferences(context),
+              _buildNotifications(context),
+              _buildAccountSecurity(context),
+              _buildSupportLegal(context),
+            ]),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildCard(BuildContext context,
-      {required String title, required List<Widget> children}) {
+  Widget _buildCard(
+    BuildContext context, {
+    required String title,
+    required List<Widget> children,
+  }) {
     return Card(
       margin: const EdgeInsets.all(16.0),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.0)),
@@ -56,10 +56,7 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+            Text(title, style: Theme.of(context).textTheme.titleLarge),
             const Divider(),
             ...children,
           ],
@@ -132,7 +129,9 @@ class SettingsScreen extends StatelessWidget {
               }
             },
             items: [1, 10, 50, 100, 500, 1000]
-                .map((e) => DropdownMenuItem(value: e, child: Text(e.toString())))
+                .map(
+                  (e) => DropdownMenuItem(value: e, child: Text(e.toString())),
+                )
                 .toList(),
           ),
         ),
@@ -176,7 +175,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-    Widget _buildSupportLegal(BuildContext context) {
+  Widget _buildSupportLegal(BuildContext context) {
     return _buildCard(
       context,
       title: 'Support & Legal',

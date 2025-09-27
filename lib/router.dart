@@ -24,6 +24,12 @@ GoRouter getRouter(bool showOnboarding) {
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
+      GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
+      GoRoute(
+        path: '/contact-support',
+        builder: (context, state) => const ContactSupportScreen(),
+      ),
+      GoRoute(path: '/faq', builder: (context, state) => const FaqScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return ScaffoldWithNavBar(navigationShell: navigationShell);
@@ -50,20 +56,6 @@ GoRouter getRouter(bool showOnboarding) {
               GoRoute(
                 path: '/settings',
                 builder: (context, state) => const SettingsScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'about',
-                    builder: (context, state) => const AboutScreen(),
-                  ),
-                  GoRoute(
-                    path: 'contact-support',
-                    builder: (context, state) => const ContactSupportScreen(),
-                  ),
-                  GoRoute(
-                    path: 'faq',
-                    builder: (context, state) => const FaqScreen(),
-                  ),
-                ],
               ),
             ],
           ),

@@ -73,7 +73,9 @@ class _GeneratorSettingsState extends State<GeneratorSettings> {
           ),
         ],
         border: Border.all(
-          color: isDarkMode ? textSecondary.withAlpha(51) : Colors.grey.shade200,
+          color: isDarkMode
+              ? textSecondary.withAlpha(51)
+              : Colors.grey.shade200,
           width: 1,
         ),
       ),
@@ -92,7 +94,9 @@ class _GeneratorSettingsState extends State<GeneratorSettings> {
             style: appTextTheme.bodyMedium,
             decoration: InputDecoration(
               labelText: appLocalizations.numberOfPhonesToGenerate,
-              labelStyle: appTextTheme.bodyMedium?.copyWith(color: textSecondary),
+              labelStyle: appTextTheme.bodyMedium?.copyWith(
+                color: textSecondary,
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -104,7 +108,10 @@ class _GeneratorSettingsState extends State<GeneratorSettings> {
             value: _noDuplicates,
             onChanged: (value) => setState(() => _noDuplicates = value),
             activeThumbColor: accentColor,
-            secondary: const Icon(Icons.control_point_duplicate, color: textSecondary),
+            secondary: const Icon(
+              Icons.control_point_duplicate,
+              color: textSecondary,
+            ),
           ),
           const SizedBox(height: 24),
           GradientButton(
@@ -137,13 +144,13 @@ class _GeneratorSettingsState extends State<GeneratorSettings> {
         ),
         child: Row(
           children: [
-            Text(selectedCountry.flagEmoji, style: const TextStyle(fontSize: 24)),
+            Text(
+              selectedCountry.flagEmoji,
+              style: const TextStyle(fontSize: 24),
+            ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                selectedCountry.name,
-                style: appTextTheme.bodyMedium,
-              ),
+              child: Text(selectedCountry.name, style: appTextTheme.bodyMedium),
             ),
             const Icon(Icons.arrow_drop_down, color: textSecondary),
           ],

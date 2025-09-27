@@ -53,7 +53,8 @@ class _SplashScreenState extends State<SplashScreen> {
                     child: Text(
                       'Phone Number Generator',
                       style: appTextTheme.titleLarge?.copyWith(
-                        color: Colors.white, // ShaderMask needs a color to work on
+                        color:
+                            Colors.white, // ShaderMask needs a color to work on
                         fontSize: 28 * value,
                       ),
                       textAlign: TextAlign.center,

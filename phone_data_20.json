@@ -1,0 +1,222 @@
+[
+  {
+    "country": "Pakistan",
+    "iso2": "PK",
+    "calling_code": "92",
+    "e164_mobile_example": "+923001234567",
+    "e164_fixed_line_example": "+922131234567",
+    "national_example": "0300 1234567",
+    "national_format": "(0)3xx-xxxxxxx or 03xx-xxxxxxx",
+    "validation_regex": "^0?3\\d{2}\\d{7}$",
+    "notes": "Mobile numbers typically start with 03xx; trunk prefix 0 is used nationally. E.164 numbers should be +92 followed by 10 digits (no leading 0)."
+  },
+  {
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "calling_code": "93",
+    "e164_mobile_example": "+93700123456",
+    "e164_fixed_line_example": "+93202123456",
+    "national_example": "0700 123456",
+    "national_format": "07x xxx xxxx",
+    "validation_regex": "^0?7\\d{2}\\d{6}$",
+    "notes": "Mobile numbers start with 7. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "Albania",
+    "iso2": "AL",
+    "calling_code": "355",
+    "e164_mobile_example": "+355682123456",
+    "e164_fixed_line_example": "+35542123456",
+    "national_example": "068 212 3456",
+    "national_format": "06x xxx xxxx",
+    "validation_regex": "^0?6\\d{2}\\d{6}$",
+    "notes": "Mobile numbers start with 6. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "Algeria",
+    "iso2": "DZ",
+    "calling_code": "213",
+    "e164_mobile_example": "+213661234567",
+    "e164_fixed_line_example": "+21321234567",
+    "national_example": "0661 23 45 67",
+    "national_format": "0xxx xx xx xx",
+    "validation_regex": "^0?[567]\\d{2}\\d{6}$",
+    "notes": "Mobile numbers start with 5, 6, or 7. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "Angola",
+    "iso2": "AO",
+    "calling_code": "244",
+    "e164_mobile_example": "+244923123456",
+    "e164_fixed_line_example": "+244222123456",
+    "national_example": "923 123 456",
+    "national_format": "9xx xxx xxx",
+    "validation_regex": "^(9[1-5]\\d{7})$",
+    "notes": "No trunk prefix. Mobile numbers start with 9."
+  },
+  {
+    "country": "Argentina",
+    "iso2": "AR",
+    "calling_code": "54",
+    "e164_mobile_example": "+5491123456789",
+    "e164_fixed_line_example": "+541123456789",
+    "national_example": "011 15-2345-6789",
+    "national_format": "0xx 15-xxxx-xxxx",
+    "validation_regex": "^0?(11|2[236789]|3[3-8])? ?(15)? ?\\d{4}-?\\d{4}$",
+    "notes": "Mobile numbers often have a '9' inserted after the country code for international dialing. The '15' prefix for mobile numbers is dropped for long-distance calls."
+  },
+  {
+    "country": "Australia",
+    "iso2": "AU",
+    "calling_code": "61",
+    "e164_mobile_example": "+61412345678",
+    "e164_fixed_line_example": "+61212345678",
+    "national_example": "0412 345 678",
+    "national_format": "04xx xxx xxx",
+    "validation_regex": "^0?4\\d{2}\\d{3}\\d{3}$",
+    "notes": "Mobile numbers start with 4. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "Austria",
+    "iso2": "AT",
+    "calling_code": "43",
+    "e164_mobile_example": "+436641234567",
+    "e164_fixed_line_example": "+431234567",
+    "national_example": "0664 1234567",
+    "national_format": "06xx xxxxxxx",
+    "validation_regex": "^0?6\\d{2}\\d{6,7}$",
+    "notes": "Mobile numbers start with 6. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "calling_code": "880",
+    "e164_mobile_example": "+8801712345678",
+    "e164_fixed_line_example": "+880212345678",
+    "national_example": "01712-345678",
+    "national_format": "01xxx-xxxxxx",
+    "validation_regex": "^0?1[3-9]\\d{8}$",
+    "notes": "Mobile numbers start with 1. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "Belgium",
+    "iso2": "BE",
+    "calling_code": "32",
+    "e164_mobile_example": "+32470123456",
+    "e164_fixed_line_example": "+3221234567",
+    "national_example": "0470 12 34 56",
+    "national_format": "04xx xx xx xx",
+    "validation_regex": "^0?4\\d{8}$",
+    "notes": "Mobile numbers start with 4. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "Brazil",
+    "iso2": "BR",
+    "calling_code": "55",
+    "e164_mobile_example": "+5511998765432",
+    "e164_fixed_line_example": "+551123456789",
+    "national_example": "(11) 99876-5432",
+    "national_format": "(xx) 9xxxx-xxxx",
+    "validation_regex": "^(\\(?\d{2}\\)?)? ?(9\\d{4}-?\\d{4})$",
+    "notes": "Mobile numbers in some areas have an extra '9' added. The trunk prefix is not consistently used."
+  },
+  {
+    "country": "Canada",
+    "iso2": "CA",
+    "calling_code": "1",
+    "e164_mobile_example": "+14161234567",
+    "e164_fixed_line_example": "+14161234567",
+    "national_example": "(416) 123-4567",
+    "national_format": "(xxx) xxx-xxxx",
+    "validation_regex": "^(\\(?\d{3}\\)?)? ?\\d{3}-?\\d{4}$",
+    "notes": "Part of the North American Numbering Plan (NANP). Country code is 1."
+  },
+  {
+    "country": "China",
+    "iso2": "CN",
+    "calling_code": "86",
+    "e164_mobile_example": "+8613712345678",
+    "e164_fixed_line_example": "+861012345678",
+    "national_example": "137 1234 5678",
+    "national_format": "1xx xxxx xxxx",
+    "validation_regex": "^1[3-9]\\d{9}$",
+    "notes": "Mobile numbers start with 1. No trunk prefix."
+  },
+  {
+    "country": "Egypt",
+    "iso2": "EG",
+    "calling_code": "20",
+    "e164_mobile_example": "+201234567890",
+    "e164_fixed_line_example": "+20221234567",
+    "national_example": "0123 456 7890",
+    "national_format": "01xx xxx xxxx",
+    "validation_regex": "^01[0125]\\d{8}$",
+    "notes": "Mobile numbers start with 1. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "France",
+    "iso2": "FR",
+    "calling_code": "33",
+    "e164_mobile_example": "+33612345678",
+    "e164_fixed_line_example": "+33123456789",
+    "national_example": "06 12 34 56 78",
+    "national_format": "0x xx xx xx xx",
+    "validation_regex": "^0?[67]\\d{8}$",
+    "notes": "Mobile numbers start with 6 or 7. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "Germany",
+    "iso2": "DE",
+    "calling_code": "49",
+    "e164_mobile_example": "+4915123456789",
+    "e164_fixed_line_example": "+493012345678",
+    "national_example": "0151 23456789",
+    "national_format": "01xx xxxxxxxx",
+    "validation_regex": "^01[5-7]\\d{8,9}$",
+    "notes": "Mobile numbers start with 1. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "India",
+    "iso2": "IN",
+    "calling_code": "91",
+    "e164_mobile_example": "+919812345678",
+    "e164_fixed_line_example": "+911123456789",
+    "national_example": "098123 45678",
+    "national_format": "0xxxx-xxxxx",
+    "validation_regex": "^0?[6-9]\\d{9}$",
+    "notes": "Mobile numbers start with 6, 7, 8, or 9. The leading 0 is sometimes used as a trunk prefix."
+  },
+  {
+    "country": "Indonesia",
+    "iso2": "ID",
+    "calling_code": "62",
+    "e164_mobile_example": "+6281234567890",
+    "e164_fixed_line_example": "+62212345678",
+    "national_example": "0812 3456 7890",
+    "national_format": "08xx xxxx xxxx",
+    "validation_regex": "^0?8\\d{8,11}$",
+    "notes": "Mobile numbers start with 8. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "Japan",
+    "iso2": "JP",
+    "calling_code": "81",
+    "e164_mobile_example": "+819012345678",
+    "e164_fixed_line_example": "+81312345678",
+    "national_example": "090-1234-5678",
+    "national_format": "0x0-xxxx-xxxx",
+    "validation_regex": "^0?(7?0|8?0|9?0)-?\\d{4}-?\\d{4}$",
+    "notes": "Mobile numbers usually start with 70, 80, or 90. The leading 0 is the trunk prefix."
+  },
+  {
+    "country": "United Kingdom",
+    "iso2": "GB",
+    "calling_code": "44",
+    "e164_mobile_example": "+447911123456",
+    "e164_fixed_line_example": "+442071234567",
+    "national_example": "07911 123456",
+    "national_format": "07xxx xxxxxx",
+    "validation_regex": "^0?7\\d{9}$",
+    "notes": "Mobile numbers start with 7. The leading 0 is the trunk prefix."
+  }
+]

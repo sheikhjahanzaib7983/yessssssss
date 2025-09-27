@@ -83,7 +83,9 @@ class ResultsDisplay extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 50.0),
                   child: Text(
                     appLocalizations.noNumbersGenerated,
-                    style: appTextTheme.bodyMedium?.copyWith(color: textSecondary),
+                    style: appTextTheme.bodyMedium?.copyWith(
+                      color: textSecondary,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -95,7 +97,9 @@ class ResultsDisplay extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 color: isDarkMode ? const Color(0xFF1A202C) : Colors.white,
                 border: Border.all(
-                  color: isDarkMode ? textSecondary.withAlpha(51) : Colors.grey.shade200,
+                  color: isDarkMode
+                      ? textSecondary.withAlpha(51)
+                      : Colors.grey.shade200,
                   width: 1,
                 ),
               ),
@@ -105,7 +109,9 @@ class ResultsDisplay extends StatelessWidget {
                 itemCount: numbers.length,
                 separatorBuilder: (context, index) => Divider(
                   height: 1,
-                  color: isDarkMode ? textSecondary.withAlpha(26) : Colors.grey.shade200,
+                  color: isDarkMode
+                      ? textSecondary.withAlpha(26)
+                      : Colors.grey.shade200,
                 ),
                 itemBuilder: (context, index) {
                   final number = numbers[index];
@@ -114,12 +120,18 @@ class ResultsDisplay extends StatelessWidget {
                       backgroundColor: accentColor.withAlpha(26),
                       child: Text(
                         '${index + 1}',
-                        style: appTextTheme.bodyMedium?.copyWith(color: accentColor),
+                        style: appTextTheme.bodyMedium?.copyWith(
+                          color: accentColor,
+                        ),
                       ),
                     ),
                     title: Text(number, style: appTextTheme.bodyMedium),
                     trailing: IconButton(
-                      icon: const Icon(Icons.copy, size: 20, color: textSecondary),
+                      icon: const Icon(
+                        Icons.copy,
+                        size: 20,
+                        color: textSecondary,
+                      ),
                       onPressed: () {
                         Clipboard.setData(ClipboardData(text: number));
                         ScaffoldMessenger.of(context).showSnackBar(

@@ -14,10 +14,23 @@ const Color accentColor = Color(0xFFFF9800);
 
 // Define the TextTheme
 final TextTheme appTextTheme = const TextTheme(
-  displayLarge: TextStyle(fontFamily: 'Oswald', fontSize: 57, fontWeight: FontWeight.bold),
-  titleLarge: TextStyle(fontFamily: 'Roboto', fontSize: 22, fontWeight: FontWeight.w500),
+  displayLarge: TextStyle(
+    fontFamily: 'Oswald',
+    fontSize: 57,
+    fontWeight: FontWeight.bold,
+  ),
+  titleLarge: TextStyle(
+    fontFamily: 'Roboto',
+    fontSize: 22,
+    fontWeight: FontWeight.w500,
+  ),
   bodyMedium: TextStyle(fontFamily: 'OpenSans', fontSize: 14),
-  labelLarge: TextStyle(fontFamily: 'Roboto', fontSize: 16, fontWeight: FontWeight.w500, color: Colors.white),
+  labelLarge: TextStyle(
+    fontFamily: 'Roboto',
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    color: Colors.white,
+  ),
 );
 
 // Light Theme
@@ -44,7 +57,11 @@ final ThemeData lightTheme = ThemeData(
   appBarTheme: const AppBarTheme(
     backgroundColor: primaryGradientStart,
     foregroundColor: Colors.white,
-    titleTextStyle: TextStyle(fontFamily: 'Oswald', fontSize: 24, fontWeight: FontWeight.bold),
+    titleTextStyle: TextStyle(
+      fontFamily: 'Oswald',
+      fontSize: 24,
+      fontWeight: FontWeight.bold,
+    ),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
@@ -52,7 +69,11 @@ final ThemeData lightTheme = ThemeData(
       backgroundColor: accentColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-      textStyle: const TextStyle(fontFamily: 'Roboto', fontSize: 16, fontWeight: FontWeight.w500),
+      textStyle: const TextStyle(
+        fontFamily: 'Roboto',
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+      ),
     ),
   ),
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
@@ -87,7 +108,11 @@ final ThemeData darkTheme = ThemeData(
   appBarTheme: const AppBarTheme(
     backgroundColor: Color(0xFF1E1E1E),
     foregroundColor: Colors.white,
-    titleTextStyle: TextStyle(fontFamily: 'Oswald', fontSize: 24, fontWeight: FontWeight.bold),
+    titleTextStyle: TextStyle(
+      fontFamily: 'Oswald',
+      fontSize: 24,
+      fontWeight: FontWeight.bold,
+    ),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
@@ -95,7 +120,11 @@ final ThemeData darkTheme = ThemeData(
       backgroundColor: accentColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-      textStyle: const TextStyle(fontFamily: 'Roboto', fontSize: 16, fontWeight: FontWeight.w500),
+      textStyle: const TextStyle(
+        fontFamily: 'Roboto',
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+      ),
     ),
   ),
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(

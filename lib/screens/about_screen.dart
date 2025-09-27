@@ -52,10 +52,17 @@ class AboutScreen extends StatelessWidget {
                 ).createShader(bounds),
                 child: Text(
                   'Phone Number Generator',
-                  style: appTextTheme.displayLarge?.copyWith(color: Colors.white),
+                  style: appTextTheme.displayLarge?.copyWith(
+                    color: Colors.white,
+                  ),
                   textAlign: TextAlign.center,
                 ),
-              ).animate().slideY(duration: 700.ms, begin: 0.5, end: 0, curve: Curves.easeInOut),
+              ).animate().slideY(
+                duration: 700.ms,
+                begin: 0.5,
+                end: 0,
+                curve: Curves.easeInOut,
+              ),
               const SizedBox(height: 40),
               _buildInfoCard(context),
               const SizedBox(height: 24),
@@ -92,13 +99,19 @@ class AboutScreen extends StatelessWidget {
           ),
         ],
         border: Border.all(
-          color: isDarkMode ? textSecondary.withAlpha(51) : Colors.grey.shade200,
+          color: isDarkMode
+              ? textSecondary.withAlpha(51)
+              : Colors.grey.shade200,
           width: 1,
         ),
       ),
       child: Column(
         children: [
-          _buildInfoRow(context, 'Purpose', 'Development, educational, business, or personal use.'),
+          _buildInfoRow(
+            context,
+            'Purpose',
+            'Development, educational, business, or personal use.',
+          ),
           const Divider(height: 24),
           _buildInfoRow(context, 'Developed by', 'Jahanzaib Abid'),
           const Divider(height: 24),
@@ -133,7 +146,9 @@ class AboutScreen extends StatelessWidget {
           ),
         ],
         border: Border.all(
-          color: isDarkMode ? textSecondary.withAlpha(51) : Colors.grey.shade200,
+          color: isDarkMode
+              ? textSecondary.withAlpha(51)
+              : Colors.grey.shade200,
           width: 1,
         ),
       ),
@@ -142,7 +157,9 @@ class AboutScreen extends StatelessWidget {
         children: [
           Text(
             'Testing with Firebase',
-            style: appTextTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+            style: appTextTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 16),
           Text(
@@ -177,7 +194,9 @@ class AboutScreen extends StatelessWidget {
           ),
         ],
         border: Border.all(
-          color: isDarkMode ? textSecondary.withAlpha(51) : Colors.grey.shade200,
+          color: isDarkMode
+              ? textSecondary.withAlpha(51)
+              : Colors.grey.shade200,
           width: 1,
         ),
       ),
@@ -186,27 +205,56 @@ class AboutScreen extends StatelessWidget {
         children: [
           Text(
             'Powerful Features',
-            style: appTextTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+            style: appTextTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 16),
-          _buildFeatureItem(context, Icons.phone_android,'Huge Random Phone Numbers', 'Generate thousands of unfiltered phone numbers from any country and refine them to suit your needs.'),
+          _buildFeatureItem(
+            context,
+            Icons.phone_android,
+            'Huge Random Phone Numbers',
+            'Generate thousands of unfiltered phone numbers from any country and refine them to suit your needs.',
+          ),
           const Divider(height: 24),
-          _buildFeatureItem(context, Icons.filter_alt, 'Filtered Contact Generator', 'Generate thousands of filtered phone numbers from any country and export with confidence.'),
-           const SizedBox(height: 16),
+          _buildFeatureItem(
+            context,
+            Icons.filter_alt,
+            'Filtered Contact Generator',
+            'Generate thousands of filtered phone numbers from any country and export with confidence.',
+          ),
+          const SizedBox(height: 16),
           Text(
             'Additional Features',
-            style: appTextTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+            style: appTextTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 16),
-          _buildFeatureItem(context, Icons.import_export, 'Export and Backup WA Contacts', 'Separate WhatsApp contacts from your device\'s contact storage and save them as a file for backup.'),
+          _buildFeatureItem(
+            context,
+            Icons.import_export,
+            'Export and Backup WA Contacts',
+            'Separate WhatsApp contacts from your device\'s contact storage and save them as a file for backup.',
+          ),
           const Divider(height: 24),
-           _buildFeatureItem(context, Icons.contacts, 'Manage Device Contacts', 'Export and backup all contacts in various file formats (CSV, TXT, JSON, VCF), merge multiple VCF files, delete all contacts with one click, and convert VCF to CSV, TXT, or JSON.'),
+          _buildFeatureItem(
+            context,
+            Icons.contacts,
+            'Manage Device Contacts',
+            'Export and backup all contacts in various file formats (CSV, TXT, JSON, VCF), merge multiple VCF files, delete all contacts with one click, and convert VCF to CSV, TXT, or JSON.',
+          ),
         ],
       ),
     ).animate().fadeIn(delay: 1300.ms, duration: 500.ms);
   }
 
-  Widget _buildFeatureItem(BuildContext context, IconData icon, String title, String subtitle) {
+  Widget _buildFeatureItem(
+    BuildContext context,
+    IconData icon,
+    String title,
+    String subtitle,
+  ) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -216,7 +264,12 @@ class AboutScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: appTextTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+              Text(
+                title,
+                style: appTextTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
               const SizedBox(height: 4),
               Text(subtitle, style: appTextTheme.bodyMedium),
             ],
@@ -230,8 +283,19 @@ class AboutScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title, style: appTextTheme.bodyMedium?.copyWith(color: textSecondary)),
-        Flexible(child: Text(value, style: appTextTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600), textAlign: TextAlign.right)),
+        Text(
+          title,
+          style: appTextTheme.bodyMedium?.copyWith(color: textSecondary),
+        ),
+        Flexible(
+          child: Text(
+            value,
+            style: appTextTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+            textAlign: TextAlign.right,
+          ),
+        ),
       ],
     );
   }
