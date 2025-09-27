@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 // Define the color palette
 const Color primaryGradientStart = Color(0xFF0072FF);
@@ -15,11 +13,11 @@ const Color textSecondary = Color(0xFF6B7280);
 const Color accentColor = Color(0xFFFF9800);
 
 // Define the TextTheme
-final TextTheme appTextTheme = TextTheme(
-  displayLarge: GoogleFonts.oswald(fontSize: 57, fontWeight: FontWeight.bold),
-  titleLarge: GoogleFonts.roboto(fontSize: 22, fontWeight: FontWeight.w500),
-  bodyMedium: GoogleFonts.openSans(fontSize: 14),
-  labelLarge: GoogleFonts.roboto(fontSize: 16, fontWeight: FontWeight.w500, color: Colors.white),
+final TextTheme appTextTheme = const TextTheme(
+  displayLarge: TextStyle(fontFamily: 'Oswald', fontSize: 57, fontWeight: FontWeight.bold),
+  titleLarge: TextStyle(fontFamily: 'Roboto', fontSize: 22, fontWeight: FontWeight.w500),
+  bodyMedium: TextStyle(fontFamily: 'OpenSans', fontSize: 14),
+  labelLarge: TextStyle(fontFamily: 'Roboto', fontSize: 16, fontWeight: FontWeight.w500, color: Colors.white),
 );
 
 // Light Theme
@@ -43,10 +41,10 @@ final ThemeData lightTheme = ThemeData(
     bodyColor: textPrimaryLight,
     displayColor: textPrimaryLight,
   ),
-  appBarTheme: AppBarTheme(
+  appBarTheme: const AppBarTheme(
     backgroundColor: primaryGradientStart,
     foregroundColor: Colors.white,
-    titleTextStyle: GoogleFonts.oswald(fontSize: 24, fontWeight: FontWeight.bold),
+    titleTextStyle: TextStyle(fontFamily: 'Oswald', fontSize: 24, fontWeight: FontWeight.bold),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
@@ -54,7 +52,7 @@ final ThemeData lightTheme = ThemeData(
       backgroundColor: accentColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-      textStyle: GoogleFonts.roboto(fontSize: 16, fontWeight: FontWeight.w500),
+      textStyle: const TextStyle(fontFamily: 'Roboto', fontSize: 16, fontWeight: FontWeight.w500),
     ),
   ),
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
@@ -86,10 +84,10 @@ final ThemeData darkTheme = ThemeData(
     bodyColor: textPrimaryDark,
     displayColor: textPrimaryDark,
   ),
-  appBarTheme: AppBarTheme(
-    backgroundColor: Colors.grey[900],
+  appBarTheme: const AppBarTheme(
+    backgroundColor: Color(0xFF1E1E1E),
     foregroundColor: Colors.white,
-    titleTextStyle: GoogleFonts.oswald(fontSize: 24, fontWeight: FontWeight.bold),
+    titleTextStyle: TextStyle(fontFamily: 'Oswald', fontSize: 24, fontWeight: FontWeight.bold),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
@@ -97,7 +95,7 @@ final ThemeData darkTheme = ThemeData(
       backgroundColor: accentColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-      textStyle: GoogleFonts.roboto(fontSize: 16, fontWeight: FontWeight.w500),
+      textStyle: const TextStyle(fontFamily: 'Roboto', fontSize: 16, fontWeight: FontWeight.w500),
     ),
   ),
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,8 +14,14 @@ class SettingsProvider with ChangeNotifier {
   bool get exportNotification => _exportNotification;
   String get defaultCountry => _defaultCountry;
 
-  SettingsProvider() {
-    _loadPreferences();
+  // Private constructor to prevent direct instantiation
+  SettingsProvider._internal();
+
+  // Public factory method for async initialization
+  static Future<SettingsProvider> create() async {
+    final provider = SettingsProvider._internal();
+    await provider._loadPreferences();
+    return provider;
   }
 
   Future<void> _loadPreferences() async {
@@ -25,7 +30,6 @@ class SettingsProvider with ChangeNotifier {
     _defaultQuantity = _prefs?.getInt('defaultQuantity') ?? 10;
     _exportNotification = _prefs?.getBool('exportNotification') ?? true;
     _defaultCountry = _prefs?.getString('defaultCountry') ?? 'US';
-    notifyListeners();
   }
 
   Future<void> setSafeMode(bool value) async {

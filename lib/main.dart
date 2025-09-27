@@ -25,7 +25,7 @@ class AppInitializer extends StatefulWidget {
 }
 
 class _AppInitializerState extends State<AppInitializer> {
-  Future<bool>? _initialization;
+  Future<Map<String, dynamic>>? _initialization;
 
   @override
   void initState() {
@@ -33,17 +33,21 @@ class _AppInitializerState extends State<AppInitializer> {
     _initialization = _initializeApp();
   }
 
-  Future<bool> _initializeApp() async {
+  Future<Map<String, dynamic>> _initializeApp() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool('showOnboarding') ?? true;
+    final settingsProvider = await SettingsProvider.create();
+    return {
+      'showOnboarding': prefs.getBool('showOnboarding') ?? true,
+      'settingsProvider': settingsProvider,
+    };
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<bool>(
+    return FutureBuilder<Map<String, dynamic>>(
       future: _initialization,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
@@ -64,13 +68,15 @@ class _AppInitializerState extends State<AppInitializer> {
           );
         }
 
-        final showOnboarding = snapshot.data ?? true;
+        final showOnboarding = snapshot.data!['showOnboarding'] as bool;
+        final settingsProvider = snapshot.data!['settingsProvider'] as SettingsProvider;
+
         return MultiProvider(
           providers: [
+            ChangeNotifierProvider.value(value: settingsProvider),
             ChangeNotifierProvider(create: (_) => ThemeProvider()),
             ChangeNotifierProvider(create: (_) => AppProvider()),
             ChangeNotifierProvider(create: (_) => LocaleProvider()),
-            ChangeNotifierProvider(create: (_) => SettingsProvider()),
           ],
           child: MyApp(showOnboarding: showOnboarding),
         );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:country_picker/country_picker.dart';
 import '../services/phone_number_generator.dart';
 
@@ -6,7 +6,7 @@ class AppProvider with ChangeNotifier {
   final PhoneNumberGenerator _generator = PhoneNumberGenerator();
 
   late Country _selectedCountry;
-  List<String> _generatedNumbers = [];
+  final ValueNotifier<List<String>> _generatedNumbers = ValueNotifier([]);
   bool _isLoading = false;
 
   // Statistics
@@ -20,7 +20,7 @@ class AppProvider with ChangeNotifier {
 
   // Getters
   Country get selectedCountry => _selectedCountry;
-  List<String> get generatedNumbers => _generatedNumbers;
+  ValueNotifier<List<String>> get generatedNumbers => _generatedNumbers;
   bool get isLoading => _isLoading;
   int get totalGenerated => _totalGenerated;
   int get validCount => _validCount;
@@ -31,7 +31,7 @@ class AppProvider with ChangeNotifier {
   // Setters
   void setCountry(Country country) {
     _selectedCountry = country;
-    _generatedNumbers = []; // Clear numbers when country changes
+    _generatedNumbers.value = []; // Clear numbers when country changes
     notifyListeners();
   }
 
@@ -39,29 +39,28 @@ class AppProvider with ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    final numbers = await _generator.generateBulkPhoneNumbers(
+    final result = await _generator.generateBulkPhoneNumbers(
       country: _selectedCountry,
       count: count,
       noDuplicates: noDuplicates,
     );
-    _generatedNumbers = numbers;
+
+    final numbers = result['numbers'] as List<String>;
+    final validCount = result['validCount'] as int;
+
+    _generatedNumbers.value = numbers;
 
     // Update stats
     _totalGenerated += numbers.length;
     _countriesUsed.add(_selectedCountry.countryCode);
-    _validCount = numbers
-        .where(
-          (number) =>
-              _generator.validatePhoneNumber(number, _selectedCountry),
-        )
-        .length;
+    _validCount = validCount;
 
     _isLoading = false;
     notifyListeners();
   }
 
   void clearResults() {
-    _generatedNumbers = [];
+    _generatedNumbers.value = [];
     notifyListeners();
   }
 }

@@ -17,7 +17,7 @@ class PhoneNumberGenerator {
     return number.startsWith('+${country.phoneCode}');
   }
 
-  Future<List<String>> generateBulkPhoneNumbers({
+  Future<Map<String, dynamic>> generateBulkPhoneNumbers({
     required Country country,
     required int count,
     required bool noDuplicates,
@@ -30,7 +30,7 @@ class PhoneNumberGenerator {
   }
 }
 
-List<String> _generateBulkNumbers(Map<String, dynamic> params) {
+Map<String, dynamic> _generateBulkNumbers(Map<String, dynamic> params) {
   final country = params['country'] as Country;
   final count = params['count'] as int;
   final noDuplicates = params['noDuplicates'] as bool;
@@ -39,9 +39,13 @@ List<String> _generateBulkNumbers(Map<String, dynamic> params) {
   String generateDigits(int length) =>
       List.generate(length, (_) => random.nextInt(10)).join('');
 
-  String generatePhoneNumber(Country country) {
+  String generatePhoneNumber(Country c) {
     final numberPart = generateDigits(9);
-    return '+${country.phoneCode}$numberPart';
+    return '+${c.phoneCode}$numberPart';
+  }
+
+  bool validatePhoneNumber(String number, Country c) {
+    return number.startsWith('+${c.phoneCode}');
   }
 
   final numbers = <String>[];
@@ -61,5 +65,11 @@ List<String> _generateBulkNumbers(Map<String, dynamic> params) {
     }
     attempts++;
   }
-  return numbers;
+
+  final validCount = numbers.where((num) => validatePhoneNumber(num, country)).length;
+
+  return {
+    'numbers': numbers,
+    'validCount': validCount,
+  };
 }
